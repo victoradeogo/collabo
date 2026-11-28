@@ -18,7 +18,7 @@ pipeline{
     stages{
         stage('parameters'){
             steps{ echo "select a deployment environment: ${params.APP_DEPLOYMENT}"}
-            
+        }
         stage('configuration'){
            steps{ echo "This is the application name: $env.APP_NAME"
                   echo "This is the application version: ${env.APP_VERSION}"
