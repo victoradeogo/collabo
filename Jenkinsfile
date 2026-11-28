@@ -42,3 +42,4 @@ pipeline{
         always{ echo 'End of pipeline'}
 }   
 }
+}
