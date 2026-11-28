@@ -1,13 +1,15 @@
 pipeline{
     agent any
     environment{
-        APP_NAME='java app'
-        APP_VERSION='1.0 SNAPSHOT'
+        APP_NAME='maven-demo'
+        APP_VERSION='1.0-SNAPSHOT'
+        APP_BUILD_TOOL='maven'
     }
     stages{
         stage('configuration'){
            steps{ echo "This is the application name: $env.APP_NAME"
-                  echo "This is the application version: ${env.APP_VERSION}"}
+                  echo "This is the application version: ${env.APP_VERSION}"
+                  echo "My build too is: ${APP_BUILD_TOOL}"}
         }
         stage('Build'){
             steps{echo 'Building the application'}
