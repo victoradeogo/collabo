@@ -4,7 +4,7 @@ pipeline{
        choice(
            name: 'APP_DEPLYMENT',
            choices: ['Development', 'Testing', 'Staging', 'Production'],
-           description: 'Choose from deployment environment'
+           description: 'Select from deployment environment'
                    )
                     }
     
