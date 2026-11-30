@@ -11,9 +11,13 @@ pipeline{
     
     
     environment{
-        (APP_NAME='maven-demo'
+        APP_NAME='maven-demo'
         APP_VERSION='1.0-SNAPSHOT'
-        APP_BUILD_TOOL='maven')
+        APP_BUILD_TOOL='maven'
+    }
+
+    option{ 
+        skipStagesAfterUnstable ()
     }
     stages{
         stage('parameters'){
