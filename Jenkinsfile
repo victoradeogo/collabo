@@ -30,6 +30,18 @@ pipeline{
         stage('Test'){
             steps{echo 'Testing the application'}
         }
+
+        stage('deployment'){
+            when{
+                expression{APP_DEPLYMENT == 'production'}
+            }
+        }
+                    
+
+
+
+
+        
         stage('Deployment'){
             steps{echo 'Deploying to production infra'}
         }
