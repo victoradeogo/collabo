@@ -31,7 +31,7 @@ pipeline{
             steps{echo 'Testing the application'}
         }
 
-        stage('deployment'){
+        stage('condition'){
             when {
                 expression {params.APP_DEPLYMENT == 'production'}
             }
