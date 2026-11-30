@@ -16,7 +16,7 @@ pipeline{
         APP_BUILD_TOOL='maven'
     }
 
-    option{ 
+    options{ 
         skipStagesAfterUnstable ()
     }
     stages{
