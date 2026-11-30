@@ -2,7 +2,7 @@ pipeline{
     agent any
    parameters{
        choice(
-           name: 'APP_DEPLYMENT',
+           name: 'APP_DEPLOYMENT',
            choices: ['Development', 'Testing', 'Staging', 'Production'],
            description: 'Select from deployment environment'
                    )
@@ -33,10 +33,10 @@ pipeline{
 
         stage('condition'){
             when {
-                expression {params.APP_DEPLYMENT == 'Production'}
+                expression {params.APP_DEPLOYMENT == 'Production'}
             }
             steps{
-                echo "This deploys to production: ${params.APP_DEPLYMENT}"
+                echo "This deploys to production: ${params.APP_DEPLOYMENT}"
         }
                     
         }
