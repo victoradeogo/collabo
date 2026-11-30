@@ -35,6 +35,8 @@ pipeline{
             when {
                 expression {params.APP_DEPLYMENT == 'production'}
             }
+            steps{
+                echo 'This deploys to production: ${params.APP_DEPLYMENT}'
         }
                     
 
