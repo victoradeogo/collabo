@@ -32,8 +32,8 @@ pipeline{
         }
 
         stage('deployment'){
-            when{
-                expression{APP_DEPLYMENT == 'production'}
+            when {
+                expression {params.APP_DEPLYMENT == 'production'}
             }
         }
                     
