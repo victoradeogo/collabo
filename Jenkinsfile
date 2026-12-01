@@ -61,8 +61,9 @@ pipeline{
         }
         }  
         stage ('docker login'){
-            steps{withCredentials([usernamePassword(credentialsId: 'jenkins-pat', passwordVariable: 'pwd', usernameVariable: 'use_name')]) {
-           sh 'echo $pwd | docker login -u $use_name --password-stdin'}
+            steps{withCredentials([usernamePassword(credentialsId: 'docker-login', passwordVariable: 'DOCKER_PWD', usernameVariable: 'DOCKER_USER')]) {
+        sh 'echo $DOCKER_PWD | docker login -u $DOCKER_USER --password-stdin'
+             }}
                  }
 }
                     
