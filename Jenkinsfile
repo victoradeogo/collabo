@@ -35,7 +35,11 @@ pipeline{
                   mvn clean compile'''}
         }
         stage('Test'){
-            steps{echo 'Testing the application'}
+            steps{echo 'Testing the application'
+                 sh ''' cd maven-demo
+                      mvn test '''
+                 
+                 }
         }
 
         stage('condition'){
