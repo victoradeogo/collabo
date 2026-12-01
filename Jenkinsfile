@@ -64,6 +64,7 @@ pipeline{
     }
         post{
            success{ echo 'Congratulations, your pipeline ran successfully'
+                   archiveArtifacts artifacts: 'maven-demo/target/*.jar'
                }
            failure{ echo 'Sorry your pipeline failed, check configure'}
            always{ echo 'End of pipeline'}
