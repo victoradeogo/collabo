@@ -39,10 +39,10 @@ pipeline{
 
         stage('condition'){
             when {
-                expression {params.APP_DEPLOYMENT == 'Production'}
+                expression {params.APP_DEPLOYMENT == 'Testing'}
             }
             steps{
-                echo "This deploys to production: ${params.APP_DEPLOYMENT}"
+                echo "This deploys to Testing: ${params.APP_DEPLOYMENT}"
         }
                     
         }
