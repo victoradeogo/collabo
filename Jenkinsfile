@@ -59,6 +59,11 @@ pipeline{
             steps{
                 echo "This deploys to Testing: ${params.APP_DEPLOYMENT}"
         }
+        stage ('docker login'){
+            steps{withCredentials([usernamePassword(credentialsId: 'jenkins-pat', passwordVariable: 'pwd', usernameVariable: 'use_name')]) {
+           sh 'echo $pwd | docker login -u $use_name --password-stdin'}
+                 }
+}
                     
         }
     }
