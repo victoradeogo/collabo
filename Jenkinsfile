@@ -51,7 +51,7 @@ pipeline{
                 sh '''cd maven-demo
                     mvn package -DskipTests
                     echo ls -lh '''}
-
+        }
         stage('condition'){
             when {
                 expression {params.APP_DEPLOYMENT == 'Testing'}
@@ -62,17 +62,11 @@ pipeline{
                     
         }
 
-
-
-        
-       
-        
-    }
-    post{
-        success{ echo 'Congratulations, your pipeline ran successfully'
+        post{
+           success{ echo 'Congratulations, your pipeline ran successfully'
                }
-        failure{ echo 'Sorry your pipeline failed, check configure'}
-        always{ echo 'End of pipeline'}
-}   
-}
+           failure{ echo 'Sorry your pipeline failed, check configure'}
+           always{ echo 'End of pipeline'}
+        }   
+    }
 }
