@@ -28,10 +28,11 @@ pipeline{
                   echo "This is the application version: ${env.APP_VERSION}"
                   echo "My build too is: ${APP_BUILD_TOOL}"}
         }
-        stage('Build'){
-            steps{echo 'Building the application'}
+        stage('Compilation'){
+            steps {echo 'Compiling the application'
+                   
             sh '''cd maven-demo
-                  mvn clean compile'''
+                  mvn clean compile'''}
         }
         stage('Test'){
             steps{echo 'Testing the application'}
