@@ -30,6 +30,8 @@ pipeline{
         }
         stage('Build'){
             steps{echo 'Building the application'}
+            sh '''cd maven-demo
+                  mvn clean compile'''
         }
         stage('Test'){
             steps{echo 'Testing the application'}
