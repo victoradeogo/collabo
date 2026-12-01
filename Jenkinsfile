@@ -61,12 +61,12 @@ pipeline{
         }
                     
         }
-
+    }
         post{
            success{ echo 'Congratulations, your pipeline ran successfully'
                }
            failure{ echo 'Sorry your pipeline failed, check configure'}
            always{ echo 'End of pipeline'}
         }   
-    }
+    
 }
