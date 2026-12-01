@@ -38,10 +38,9 @@ pipeline{
             steps{
                 catchError(stageResult: 'FAILURE', buildResult: 'UNSTABLE')
                 
-                
-                echo 'Testing the application'
                 {sh ''' cd maven-demo
                       mvn test '''}
+                 echo 'Testing the application'
                  
                  }
         }
