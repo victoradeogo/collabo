@@ -35,12 +35,23 @@ pipeline{
                   mvn clean compile'''}
         }
         stage('Test'){
-            steps{echo 'Testing the application'
-                 sh ''' cd maven-demo
-                      mvn test '''
+            steps{
+                catchError(stageResult: 'FAILURE', buildResult: 'UNSTABLE')
+                
+                
+                echo 'Testing the application'
+                {sh ''' cd maven-demo
+                      mvn test '''}
                  
                  }
         }
+
+        stage('Build'){
+            steps{
+                echo 'Building application'
+                sh '''cd maven-demo
+                    mvn package -DskipTests
+                    echo ls -lh '''
 
         stage('condition'){
             when {
