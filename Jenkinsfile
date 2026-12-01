@@ -50,7 +50,7 @@ pipeline{
                 echo 'Building application'
                 sh '''cd maven-demo
                     mvn package -DskipTests
-                    echo ls -lh '''
+                    echo ls -lh '''}
 
         stage('condition'){
             when {
